@@ -9,7 +9,7 @@ where it is published, Quantavane's own certified bound where we have one, and a
 
 | column | meaning |
 |---|---|
-| `id` | `QV-...` where Quantavane's certified bound is the best we know; `T-<n>-l` / `T-<n>-u` for the lower / upper bound of constant `<n>` in Terence Tao's table of optimization constants |
+| `id` | `QV-...` for a bound of Quantavane's own (`quantavane_best` says whether it is still the best we know); `T-<n>-l` / `T-<n>-u` for the lower / upper bound of constant `<n>` in Terence Tao's table of optimization constants |
 | `constant` | its name |
 | `field` | the area of mathematics (for `T-` rows, see the constant's page) |
 | `bound` | `lower` or `upper` |
@@ -29,23 +29,27 @@ README, or the folder name).
 
 ## What is in it
 
-- **6 constants where our certified bound is the best we know of** (rows `QV-`):
-  - the union-closed sets constant, c_UC >= c* + 3.0e-4 (github.com/arhancanli/quantavane-union-closed);
-  - the diagonal Ramsey growth base, R(k,k) <= (3.4827 + o(1))^k;
-  - the off-diagonal Ramsey exponents on l/k in [1/5, 1] (Theorem O). These two are in
-    github.com/arhancanli/quantavane-diagonal-ramsey;
+- **6 `QV-` rows; our certified bound is the best we know of on 4 of them** (refreshed 12 December 2026):
+  - the union-closed sets constant, c_UC >= c* + 3.69e-4 = 0.38325425996679779 (github.com/arhancanli/quantavane-union-closed;
+    two programs; in Lean so far only the scalar layer, the box layer is being built);
+  - the off-diagonal Ramsey exponents on l/k in [0.201, 0.2725] (Theorem O, github.com/arhancanli/quantavane-diagonal-ramsey;
+    compared with Chen, Fan and Wang at the grid points j/4800). On (0.2725, 1] Chen, Fan and Wang (arXiv:2612.04894) are lower;
   - the smallest rank at which the van Emde Boas-Kruyswijk conjecture fails for C_6^r: D(C_6^13) >= 67, so
     D(C_6^r) > 5r + 1 from r = 13, where Gao, Geroldinger, Wang and Zeng (arXiv:2611.24775) showed it from r = 23
     (github.com/arhancanli/quantavane-davenport-c6);
-  - the signed third autocorrelation constant of Tao's table (1d), C_1d <= 1.4513061918499, a local refinement of
-    C. Weill's 102,400-cell function (open pull request #374, 1.4513064006879361), 2.1e-7 below it
-    (github.com/arhancanli/quantavane-replays, improvements/c1d);
   - the Euclidean TSP (Beardwood-Halton-Hammersley) constant, beta >= 0.64309: Dong and Cao's lower-bound formula
     (arXiv:2610.02809, Theorem 3.11) with their certified C_5 and our sharper certified C_3 >= 0.0114906 and
     C_4 >= 0.0055846 (theirs 0.0111353, 0.0050406), above their 0.6421913
     (github.com/arhancanli/quantavane-replays, improvements/c12_bhh_lower).
 
   Each has two separately written checkers and a referee inside Quantavane. None is peer reviewed yet.
+- **Superseded, kept as history:**
+  - the diagonal Ramsey growth base: our R(k,k) <= (3.4827 + o(1))^k is beaten by Chen, Fan and Wang's 3.4451
+    (arXiv:2612.04894). Our 3.44345, built on their method, has its certificate checked by two programs; its full Lean
+    build is in progress and it is not published yet, so it is not claimed here;
+  - the signed third autocorrelation constant (1d): our C_1d <= 1.4513061918499 ([Can2026b] on the constant's page) is
+    beaten by later rows (best on the page 1.451299672123143*, [VH2026d]) and by open pull request #694 (1.4512995671374815),
+    whose witness we re-checked exactly with two programs.
 - **120 constants of Terence Tao's table** (github.com/teorth/optimizationproblems), 240 bounds, as listed on its main
   branch at commit 87b4ebb (28 October 2026; still the head of main on 20 November 2026).
   - The holder of every one of the 240 bounds was read against the constant's own page at the same commit.
@@ -56,8 +60,10 @@ README, or the folder name).
   - For 97 of the 120 constants, a replay of rows posted for that constant is in github.com/arhancanli/quantavane-replays,
     with two programs and red controls per replay.
 - **Known to be newer than that snapshot:**
-  - The minimum overlap constant (1b) has public step functions on the EinsteinArena leaderboard below the listed
-    0.38085856. The best we found is 0.3808562597779765..., exact, posted between 16 and 29 October 2026.
+  - The minimum overlap constant (1b): on 12 December 2026 its page lists 0.38063623 ([Sam2026i], 7 December 2026,
+    Lean-formalized) as the best lower bound and 0.380854896856520233* ([Qua2026], 9 December 2026) as the best upper bound.
+  - Constants 1a and 1d: open pull requests #692 (C_1a <= 1.5026646133344291) and #694 (C_1d <= 1.4512995671374815); we
+    re-checked both witnesses exactly with two programs (confirmations, not our bounds).
   - Several rows have open pull requests in Tao's repository.
 
   Rows are refreshed from each source.
