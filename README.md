@@ -50,16 +50,19 @@ README, or the folder name).
   - the signed third autocorrelation constant (1d): our C_1d <= 1.4513061918499 ([Can2026b] on the constant's page) is
     beaten by later rows (best on the page 1.451299672123143*, [VH2026d]) and by open pull request #694 (1.4512995671374815),
     whose witness we re-checked exactly with two programs.
-- **120 constants of Terence Tao's table** (github.com/teorth/optimizationproblems), 240 bounds, as listed on its main
-  branch at commit 87b4ebb (28 October 2026; still the head of main on 20 November 2026).
-  - The holder of every one of the 240 bounds was read against the constant's own page at the same commit.
-  - 136 rows match the listed value exactly, on one row of the page's bound table.
-  - 67 match one row where the page writes the same value in another form (a fraction, a closed form, more digits).
-  - 37 were read by hand: several rows share the value, the page writes it quite differently, or the bound is
-    trivial, classical or infinite. `holder_check` says which, row by row.
-  - For 97 of the 120 constants, a replay of rows posted for that constant is in github.com/arhancanli/quantavane-replays,
-    with two programs and red controls per replay.
-- **Known to be newer than that snapshot:**
+- **139 constants of Terence Tao's table** (github.com/teorth/optimizationproblems), 278 bounds, as listed on its main
+  branch at commit b722cb9 (12 December 2026, 09:17 UTC). Imported first at 87b4ebb (28 October 2026: 120 constants, 240
+  bounds); on 12 December 2026 the 19 constants added since then were imported (38 rows) and every one of the 240 rows was
+  re-read at b722cb9: 128 changed value. A changed row's `notes` gives the previous value and the date of the
+  upstream 'Recent progress' entry for the new bound.
+  - Holders are read against the constant's own page at b722cb9: the last row of the page's bound table that carries the
+    listed value; 13 rows were read by hand (the page writes the value in another form). `holder_check` says which.
+  - Two separately written programs check the import (both re-runnable from the upstream text alone): every listed value
+    equals the upstream summary table, every holder key occurs in the page's bound table for that side; a planted wrong
+    value is refused.
+  - Some replays in github.com/arhancanli/quantavane-replays check rows that are no longer the best; the replay folder
+    names the rows it checks.
+- **Notes kept from the 87b4ebb import (superseded where the table above is newer):**
   - The minimum overlap constant (1b): on 12 December 2026 its page lists 0.38063623 ([Sam2026i], 7 December 2026,
     Lean-formalized) as the best lower bound and 0.380854896856520233* ([Qua2026], 9 December 2026) as the best upper bound.
   - Constants 1a and 1d: open pull requests #692 (C_1a <= 1.5026646133344291) and #694 (C_1d <= 1.4512995671374815); we
