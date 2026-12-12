@@ -68,6 +68,14 @@ README, or the folder name).
 
   Rows are refreshed from each source.
 
+## Submitting a bound
+
+Open an issue with the "Submit a bound" form, or a pull request adding one CSV file under `submissions/`
+(same header as `constants.csv`). Every row must pass `python3 scripts/check_submission.py submissions/<file>.csv`
+(header, required fields, bound direction, no ties); the bound itself is then checked by running the checker command
+you give or by reading the cited theorem, and the row is merged with its source credited. The red control
+`python3 scripts/check_submission.py scripts/red_example.csv` must print FAIL.
+
 ## Counting rule
 
 A row says `quantavane_best = yes` only when our bound is certified by two separately written programs, has passed a

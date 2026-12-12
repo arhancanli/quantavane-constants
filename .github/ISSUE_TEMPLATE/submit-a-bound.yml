@@ -1,0 +1,33 @@
+name: Submit a bound
+description: Propose a new or better bound for a constant in constants.csv (or a new constant).
+title: "[submit] <id>: <bound>"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Every submission is checked before it enters the table: the row must pass
+        `python3 scripts/check_submission.py submissions/<your-file>.csv`, and the bound must be reproducible from
+        the checker command or source you give. A tie is not a record (README, Counting rule).
+  - type: input
+    id: id
+    attributes:
+      label: Row id (existing id such as QV-UC, or a new id)
+    validations: {required: true}
+  - type: textarea
+    id: row
+    attributes:
+      label: The row, as one CSV line with the header of constants.csv
+      description: id,constant,field,bound,best_known,holder,holder_source,quantavane_bound,quantavane_best,checker,status,notes,holder_check
+      render: csv
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes:
+      label: Source (paper, arXiv id, repository or commit) where the bound is proved
+    validations: {required: true}
+  - type: textarea
+    id: check
+    attributes:
+      label: How to check it (a command that verifies the certificate, or the theorem and page in the source)
+    validations: {required: true}
